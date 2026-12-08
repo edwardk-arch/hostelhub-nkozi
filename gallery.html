@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta content="#b9132b" name="theme-color"/>
+<meta content="View rooms and accommodation photos for HostelHub Nkozi." name="description"/>
+<title>Room Gallery | HostelHub Nkozi</title>
+<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="style.css" rel="stylesheet"/>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header" id="top">
+<div class="header-inner">
+<a aria-label="HostelHub Nkozi home" class="brand" href="index.html#top">Hostel<span>Hub</span> Nkozi</a>
+<div class="brand-note">A student stay guide near Uganda Martyrs University</div>
+<nav aria-label="Main navigation" class="main-nav"><a href="index.html#top">Home</a>
+<a aria-current="page" href="gallery.html">Gallery</a>
+<a href="accommodation.html">Accommodation</a>
+
+<a href="contact.html">Contact us</a></nav>
+</div>
+</header>
+<main>
+<section class="section alt" id="gallery">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">Room gallery</span>
+<h1>Take a look inside</h1>
+<p>A selection of room photos supplied for HostelHub Nkozi. Select an image to view it larger.</p>
+</div>
+<div class="gallery-grid">
+<button class="gallery-item" data-caption="Katonga Hostel · Double room" data-lightbox="assets/katongadouble.jpg" type="button"><img alt="Katonga Hostel double room" loading="lazy" src="assets/katongadouble.jpg"/><span class="gallery-caption">Katonga · Double room</span></button>
+<button class="gallery-item" data-caption="Katonga Hostel · Self-contained room" data-lightbox="assets/katongaselfcont.jpg" type="button"><img alt="Katonga Hostel self-contained room" loading="lazy" src="assets/katongaselfcont.jpg"/><span class="gallery-caption">Katonga · Self-contained</span></button>
+<button class="gallery-item" data-caption="Katonga Hostel · Bathroom" data-lightbox="assets/katongaselfcont%20(2).jpg" type="button"><img alt="Bathroom in a Katonga self-contained room" loading="lazy" src="assets/katongaselfcont%20(2).jpg"/><span class="gallery-caption">Katonga · Bathroom</span></button>
+<button class="gallery-item" data-caption="Campus hall · Single room" data-lightbox="assets/martyrssingle.jpg" type="button"><img alt="Furnished single room" loading="lazy" src="assets/martyrssingle.jpg"/><span class="gallery-caption">Campus hall · Single room</span></button>
+<button class="gallery-item" data-caption="Campus hall · Room interior" data-lightbox="assets/michaelsingle.jpg" type="button"><img alt="Furnished campus hall room interior" loading="lazy" src="assets/michaelsingle.jpg"/><span class="gallery-caption">Campus hall · Room interior</span></button>
+<button class="gallery-item" data-caption="Campus hall · Double room" data-lightbox="assets/onyangodouble.jpg" type="button"><img alt="Campus hall double room" loading="lazy" src="assets/onyangodouble.jpg"/><span class="gallery-caption">Campus hall · Double room</span></button>
+</div>
+<p class="gallery-note">Room availability and furnishings should be confirmed directly with the hostel team.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><div class="footer-brand">HostelHub Nkozi</div><p>A student accommodation guide near Uganda Martyrs University.</p></div>
+<p>Accommodation rates are subject to change · All Rights Reserved.</p>
+<a aria-label="Back to the top of the page" class="back-top" href="#top">Back to Top</a>
+</div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded room photo"><button class="close-button" id="closeLightbox" type="button" aria-label="Close image">×</button><figure><img id="lightboxImage" src="" alt="" /><figcaption id="lightboxCaption"></figcaption></figure></div>
+
+<script>
+    //  accessible room-photo lightbox behavior.
+const lightbox = document.getElementById('lightbox');
+let lastGalleryTrigger = null;
+function closeLightbox() {
+  lightbox.hidden = true;
+  document.body.classList.remove('modal-open');
+  if (lastGalleryTrigger) lastGalleryTrigger.focus();
+}
+document.querySelectorAll('[data-lightbox]').forEach(button => button.addEventListener('click', () => {
+  const image = document.getElementById('lightboxImage');
+  image.src = button.dataset.lightbox;
+  image.alt = button.querySelector('img').alt;
+  document.getElementById('lightboxCaption').textContent = button.dataset.caption;
+  lastGalleryTrigger = button;
+  lightbox.hidden = false;
+  document.body.classList.add('modal-open');
+  document.getElementById('closeLightbox').focus();
+}));
+document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
+</script>
+</body>
+</html>
+
